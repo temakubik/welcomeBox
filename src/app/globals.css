@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --charcoal-black: #0a0a0a;
+  --electric-blue: #0066ff;
+  --data-gray: #1a1a1a;
+  --border-color: #262626;
+}
+
+@theme inline {
+  --color-background: var(--charcoal-black);
+  --color-foreground: #ffffff;
+  --font-sans: var(--font-open-sans);
+}
+
+body {
+  background: var(--charcoal-black);
+  color: #ffffff;
+  font-family: var(--font-open-sans), sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 200, "GRAD" 0, "opsz" 20;
+  color: #666666;
+}
+
+@layer components {
+  .data-block {
+    border-bottom: 1px solid var(--border-color);
+    background: var(--charcoal-black);
+  }
+
+  .form-input-minimal {
+    @apply block w-full bg-[#111] border border-[#222] text-xs py-2 px-3 focus:outline-none focus:border-[var(--electric-blue)] transition-colors placeholder-[#444];
+  }
+
+  .compact-label {
+    @apply text-[10px] uppercase tracking-widest text-[#666] mb-1 block font-bold;
+  }
+
+  table {
+    @apply w-full text-[11px] border-collapse;
+  }
+
+  th {
+    @apply text-left text-[#444] font-bold uppercase py-1 border-b border-[#222];
+  }
+
+  td {
+    @apply py-1 border-b border-[#151515];
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
