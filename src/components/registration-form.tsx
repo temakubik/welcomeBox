@@ -7,6 +7,7 @@ type FormState = {
   surname: string;
   phone: string;
   delivery: "yandex" | "cdek";
+  address: string;
   hoodieSize: "S" | "M" | "L" | "XL";
   tshirtSize: "S" | "M" | "L" | "XL";
 };
@@ -16,6 +17,7 @@ const emptyState: FormState = {
   surname: "",
   phone: "",
   delivery: "yandex",
+  address: "",
   hoodieSize: "S",
   tshirtSize: "S",
 };
@@ -154,6 +156,21 @@ export function RegistrationForm() {
             </label>
           </div>
         </div>
+      </div>
+
+      <div className="group">
+        <label className="compact-label" htmlFor="address">
+          Адрес ПВЗ (Пункт Выдачи Заказов)
+        </label>
+        <textarea
+          className="form-input-minimal min-h-[100px] resize-y py-3"
+          id="address"
+          name="address"
+          placeholder="Введите полный адрес пункта выдачи..."
+          required
+          value={form.address}
+          onChange={(event) => updateField("address", event.target.value)}
+        />
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">

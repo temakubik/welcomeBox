@@ -1,6 +1,10 @@
 import { RegistrationForm } from "@/components/registration-form";
 import { SizeTable } from "@/components/size-table";
+import { SectionHeader } from "@/components/section-header";
+import { HeroImage } from "@/components/hero-image";
 import Gallery from "@/components/gallery";
+import fs from "fs";
+import path from "path";
 
 const hoodieSizes = [
   { size: "S", width: "510", length: "670" },
@@ -16,34 +20,21 @@ const tshirtSizes = [
 ];
 
 export default function HomePage() {
+  const heroImagesDirectory = path.join(process.cwd(), "public/hero");
+  let heroImages: string[] = [];
+  
+  try {
+    heroImages = fs.readdirSync(heroImagesDirectory);
+  } catch (error) {
+    console.error("Error reading hero images directory:", error);
+  }
+
   return (
     <div className="bg-[var(--charcoal-black)] text-white min-h-screen flex flex-col">
       <nav className="border-b border-[var(--border-color)] bg-[#050408]/80 backdrop-blur-xl sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 bg-[var(--electric-blue)] flex items-center justify-center rounded-sm shadow-[0_0_15px_rgba(123,54,255,0.4)]">
-              <span className="material-symbols-outlined text-white text-[20px]">
-                deployed_code
-              </span>
-            </div>
-            <span className="font-mono font-bold tracking-tight text-xs uppercase text-white">
-              Corp.Data_System
-            </span>
-          </div>
-          <div className="hidden md:flex gap-8 text-xs font-mono font-bold uppercase tracking-widest text-[var(--text-secondary)]">
-            <a className="hover:text-white transition-colors" href="#program">
-              Программа
-            </a>
-            <a className="hover:text-white transition-colors" href="#support">
-              Поддержка
-            </a>
-            <a
-              className="text-[var(--electric-blue)] hover:brightness-110 transition-colors"
-              href="#registration"
-            >
-              Welcome Box
-            </a>
-          </div>
+          <img src="/logo-box.svg" alt="Corp.Data_System" className="h-8 w-auto" />
+
         </div>
       </nav>
 
@@ -73,27 +64,12 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <div className="w-full md:w-1/3 max-w-sm relative">
+          <div className="w-full md:w-1/2 max-w-2xl relative">
              {/* Decorative elements */}
             <div className="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-[var(--electric-blue)] opacity-50"></div>
             <div className="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-[var(--electric-blue)] opacity-50"></div>
             
-            <div className="aspect-[4/5] bg-[#0F0E14] border border-[#2D2833] overflow-hidden relative group rounded-sm shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050408]/90 to-transparent z-10"></div>
-              <img
-                alt="Branded Welcome Box"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-80 group-hover:opacity-100"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIV2BladzALNPN6vXG0J7MZkYmk_xnsAG37vB0ZucV6Cn8x5pGnqwz8cBudkvzIdjmf4lgyNaCm2WIZ0bd_9K5ilfaBeiBMG1DTIugwonabvO-RxoxhvERaCY8iq0YTB0J5Knhtc9RhtIAetjwrDWzOZ8CuJaqjkGnZ2pRP_c-nA5A1sYU1vI0vhN7ld-ZJyQHCG1HlAnOiCF5p5P5ONi2jzdtEssq5hnGquYHoetTZ6p9-K18xRw7NP7G1Z_buNnyTEyPHaE_gChA"
-              />
-              <div className="absolute bottom-6 left-6 z-20">
-                <p className="text-sm font-bold font-mono uppercase tracking-widest text-white mb-1">
-                  Welcome Kit v2.4
-                </p>
-                <p className="text-[10px] text-[var(--text-secondary)] font-mono uppercase">
-                  Standard Issue / Internal
-                </p>
-              </div>
-            </div>
+            <HeroImage images={heroImages} />
           </div>
         </div>
         {/* Background decorative elements */}
@@ -165,16 +141,14 @@ export default function HomePage() {
 
       <section className="data-block py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-10 border-l-4 border-[var(--electric-blue)] pl-6">
-            <div>
-              <h2 className="text-2xl font-bold uppercase tracking-wider mb-2">
-                Состав набора
-              </h2>
-              <p className="text-xs text-[var(--text-secondary)] uppercase tracking-widest">
-                Kit Specifications & Inventory
-              </p>
-            </div>
-            <div className="text-xs font-bold text-[var(--text-tertiary)] uppercase tracking-widest mt-4 md:mt-0">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-10">
+            <SectionHeader 
+              subtitle="Inventory_Specs"
+              titleStart="Состав"
+              titleEnd="Набора"
+              description="Полный список оборудования и мерча версии v2.4"
+            />
+            <div className="text-xs font-bold text-[var(--text-tertiary)] uppercase tracking-widest mt-4 md:mt-0 border border-[#2D2833] py-2 px-4 rounded-sm bg-[#0A090E]">
               Standard Issue v2.4
             </div>
           </div>
@@ -238,10 +212,13 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 py-16">
           <div className="grid lg:grid-cols-12 gap-16">
             <div className="lg:col-span-6 border-r-0 lg:border-r border-[#1A1820] pr-0 lg:pr-16">
-              <h2 className="text-xl font-bold uppercase tracking-widest mb-8 text-[var(--electric-blue)] flex items-center gap-3">
-                <span className="w-8 h-px bg-[var(--electric-blue)]"></span>
-                Регистрация заказа
-              </h2>
+              <SectionHeader 
+                subtitle="Secure_Channel"
+                titleStart="Регистрация"
+                titleEnd="Заказа"
+                description="Заполните форму для получения Welcome Box."
+                className="mb-8"
+              />
               <RegistrationForm />
             </div>
             <div className="lg:col-span-6 space-y-10">
@@ -277,14 +254,12 @@ export default function HomePage() {
 
       <section className="data-block bg-[#050408]" id="support">
         <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="max-w-md text-center md:text-left">
-            <h2 className="text-sm font-bold uppercase mb-2 tracking-widest text-white">
-              Остались вопросы?
-            </h2>
-            <p className="text-xs text-[var(--text-secondary)] uppercase tracking-wide">
-              HR-SUPPORT DEPARTMENT / EMPLOYEE EXPERIENCE
-            </p>
-          </div>
+          <SectionHeader 
+            subtitle="HR-SUPPORT"
+            titleStart="Остались"
+            titleEnd="Вопросы?"
+            description="Служба поддержки сотрудников готова помочь."
+          />
           <div className="flex gap-4">
             <a
               className="flex items-center gap-3 border border-[#2D2833] px-6 py-3 text-xs font-bold uppercase hover:border-[var(--electric-blue)] hover:text-[var(--electric-blue)] transition-all rounded-sm bg-[#0F0E14]"
@@ -295,15 +270,7 @@ export default function HomePage() {
               </span>
               Telegram
             </a>
-            <a
-              className="flex items-center gap-3 border border-[#2D2833] px-6 py-3 text-xs font-bold uppercase hover:border-[var(--electric-blue)] hover:text-[var(--electric-blue)] transition-all rounded-sm bg-[#0F0E14]"
-              href="#"
-            >
-              <span className="material-symbols-outlined text-[18px]">
-                help
-              </span>
-              Knowledge Base
-            </a>
+
           </div>
         </div>
       </section>
