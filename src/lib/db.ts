@@ -1,32 +1,16 @@
-import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
 
-const databasePath =
-  process.env.DATABASE_PATH ??
-  path.join(process.cwd(), "data", "welcome-box.db");
+const dataDir = path.join(process.cwd(), "data");
+const dbPath = path.join(dataDir, "leads.json");
 
-fs.mkdirSync(path.dirname(databasePath), { recursive: true });
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
 
-const db = new Database(databasePath);
-db.pragma("journal_mode = WAL");
-
-db.exec(`
-  create table if not exists leads (
-    id integer primary key autoincrement,
-    created_at text not null default (datetime('now')),
-    first_name text not null,
-    last_name text not null,
-    phone text not null,
-    delivery_method text not null,
-    hoodie_size text not null,
-    tshirt_size text not null,
-    source text
-  );
-
-  create index if not exists leads_created_at_idx
-    on leads (created_at desc);
-`);
+if (!fs.existsSync(dbPath)) {
+  fs.writeFileSync(dbPath, JSON.stringify([]), "utf-8");
+}
 
 type LeadInsert = {
   firstName: string;
@@ -50,48 +34,45 @@ export type LeadRow = {
   source: string | null;
 };
 
-const insertStatement = db.prepare(`
-  insert into leads (
-    first_name,
-    last_name,
-    phone,
-    delivery_method,
-    hoodie_size,
-    tshirt_size,
-    source
-  ) values (
-    @firstName,
-    @lastName,
-    @phone,
-    @deliveryMethod,
-    @hoodieSize,
-    @tshirtSize,
-    @source
-  )
-`);
+function readDb(): LeadRow[] {
+  try {
+    const data = fs.readFileSync(dbPath, "utf-8");
+    return JSON.parse(data) as LeadRow[];
+  } catch (error) {
+    return [];
+  }
+}
 
-const listStatement = db.prepare(`
-  select id,
-         created_at,
-         first_name,
-         last_name,
-         phone,
-         delivery_method,
-         hoodie_size,
-         tshirt_size,
-         source
-    from leads
-   order by created_at desc
-   limit @limit
-`);
+function writeDb(data: LeadRow[]) {
+  fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), "utf-8");
+}
 
 export function insertLead(input: LeadInsert) {
-  insertStatement.run({
-    ...input,
+  const leads = readDb();
+  const newLead: LeadRow = {
+    id: leads.length > 0 ? Math.max(...leads.map((l) => l.id)) + 1 : 1,
+    created_at: new Date().toISOString(),
+    first_name: input.firstName,
+    last_name: input.lastName,
+    phone: input.phone,
+    delivery_method: input.deliveryMethod,
+    hoodie_size: input.hoodieSize,
+    tshirt_size: input.tshirtSize,
     source: input.source ?? null,
-  });
+  };
+
+  // Add to beginning (descending order by default)
+  leads.unshift(newLead);
+  writeDb(leads);
 }
 
 export function listLeads(limit = 200): LeadRow[] {
-  return listStatement.all({ limit }) as LeadRow[];
+  const leads = readDb();
+  // Sort desc by date just in case
+  return leads
+    .sort(
+      (a, b) =>
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    )
+    .slice(0, limit);
 }

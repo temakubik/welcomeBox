@@ -73,9 +73,9 @@ export function RegistrationForm() {
   };
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit}>
-      <div className="grid md:grid-cols-2 gap-4">
-        <div>
+    <form className="space-y-8" onSubmit={handleSubmit}>
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="group">
           <label className="compact-label" htmlFor="name">
             Имя
           </label>
@@ -83,14 +83,14 @@ export function RegistrationForm() {
             className="form-input-minimal"
             id="name"
             name="name"
-            placeholder="ENTER FIRST NAME"
+            placeholder="Введите имя"
             type="text"
             required
             value={form.name}
             onChange={(event) => updateField("name", event.target.value)}
           />
         </div>
-        <div>
+        <div className="group">
           <label className="compact-label" htmlFor="surname">
             Фамилия
           </label>
@@ -98,7 +98,7 @@ export function RegistrationForm() {
             className="form-input-minimal"
             id="surname"
             name="surname"
-            placeholder="ENTER LAST NAME"
+            placeholder="Введите фамилию"
             type="text"
             required
             value={form.surname}
@@ -107,8 +107,8 @@ export function RegistrationForm() {
         </div>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4">
-        <div>
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="group">
           <label className="compact-label" htmlFor="phone">
             Телефон
           </label>
@@ -116,7 +116,7 @@ export function RegistrationForm() {
             className="form-input-minimal"
             id="phone"
             name="phone"
-            placeholder="+7 000 000 00 00"
+            placeholder="+7 (___) ___-__-__"
             type="tel"
             required
             value={form.phone}
@@ -125,8 +125,8 @@ export function RegistrationForm() {
         </div>
         <div>
           <span className="compact-label">Способ доставки</span>
-          <div className="flex gap-2">
-            <label className="flex-1">
+          <div className="flex gap-4">
+            <label className="flex-1 relative cursor-pointer group">
               <input
                 className="hidden peer"
                 name="delivery"
@@ -135,11 +135,11 @@ export function RegistrationForm() {
                 checked={form.delivery === "yandex"}
                 onChange={() => updateField("delivery", "yandex")}
               />
-              <div className="text-center py-1.5 border border-[#222] text-[10px] uppercase font-bold cursor-pointer peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all">
+              <div className="text-center py-3 border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
                 Яндекс
               </div>
             </label>
-            <label className="flex-1">
+            <label className="flex-1 relative cursor-pointer group">
               <input
                 className="hidden peer"
                 name="delivery"
@@ -148,7 +148,7 @@ export function RegistrationForm() {
                 checked={form.delivery === "cdek"}
                 onChange={() => updateField("delivery", "cdek")}
               />
-              <div className="text-center py-1.5 border border-[#222] text-[10px] uppercase font-bold cursor-pointer peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all">
+              <div className="text-center py-3 border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
                 СДЭК
               </div>
             </label>
@@ -156,65 +156,80 @@ export function RegistrationForm() {
         </div>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4">
-        <div>
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="group">
           <label className="compact-label" htmlFor="hoodieSize">
             Размер худи
           </label>
-          <select
-            className="form-input-minimal uppercase"
-            id="hoodieSize"
-            name="hoodieSize"
-            value={form.hoodieSize}
-            onChange={(event) =>
-              updateField("hoodieSize", event.target.value as FormState["hoodieSize"])
-            }
-          >
-            <option value="S">S (44-46)</option>
-            <option value="M">M (46-48)</option>
-            <option value="L">L (48-50)</option>
-            <option value="XL">XL (50-52)</option>
-          </select>
+          <div className="relative">
+            <select
+              className="form-input-minimal uppercase appearance-none cursor-pointer"
+              id="hoodieSize"
+              name="hoodieSize"
+              value={form.hoodieSize}
+              onChange={(event) =>
+                updateField("hoodieSize", event.target.value as FormState["hoodieSize"])
+              }
+            >
+              <option value="S">S (44-46)</option>
+              <option value="M">M (46-48)</option>
+              <option value="L">L (48-50)</option>
+              <option value="XL">XL (50-52)</option>
+            </select>
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#666]">
+              <span className="material-symbols-outlined text-lg">
+                expand_more
+              </span>
+            </div>
+          </div>
         </div>
-        <div>
+        <div className="group">
           <label className="compact-label" htmlFor="tshirtSize">
             Размер футболки
           </label>
-          <select
-            className="form-input-minimal uppercase"
-            id="tshirtSize"
-            name="tshirtSize"
-            value={form.tshirtSize}
-            onChange={(event) =>
-              updateField("tshirtSize", event.target.value as FormState["tshirtSize"])
-            }
-          >
-            <option value="S">S (44-46)</option>
-            <option value="M">M (46-48)</option>
-            <option value="L">L (48-50)</option>
-            <option value="XL">XL (50-52)</option>
-          </select>
+          <div className="relative">
+            <select
+              className="form-input-minimal uppercase appearance-none cursor-pointer"
+              id="tshirtSize"
+              name="tshirtSize"
+              value={form.tshirtSize}
+              onChange={(event) =>
+                updateField("tshirtSize", event.target.value as FormState["tshirtSize"])
+              }
+            >
+              <option value="S">S (44-46)</option>
+              <option value="M">M (46-48)</option>
+              <option value="L">L (48-50)</option>
+              <option value="XL">XL (50-52)</option>
+            </select>
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#666]">
+              <span className="material-symbols-outlined text-lg">
+                expand_more
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="pt-4">
+      <div className="pt-6">
         <button
-          className="w-full bg-[var(--electric-blue)] text-white text-[11px] font-bold uppercase py-3 tracking-[0.2em] hover:brightness-110 transition-all shadow-lg shadow-blue-900/10 disabled:cursor-not-allowed disabled:opacity-70"
+          className="w-full bg-[var(--electric-blue)] text-white text-xs font-mono font-bold uppercase py-4 tracking-[0.2em] hover:bg-[var(--electric-blue-hover)] transition-all shadow-lg shadow-blue-900/20 disabled:cursor-not-allowed disabled:opacity-70 rounded-sm relative overflow-hidden group hover:shadow-[0_0_25px_rgba(123,54,255,0.4)] hover:-translate-y-0.5"
           type="submit"
           disabled={isBusy}
         >
-          {submitLabel}
+          <span className="relative z-10">{submitLabel}</span>
+          <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
         </button>
         <p
-          className={`mt-3 text-[10px] uppercase tracking-widest ${
-            status === "error" ? "text-red-500" : "text-[#666]"
+          className={`mt-4 text-xs uppercase tracking-widest text-center ${
+            status === "error" ? "text-red-500" : "text-[var(--text-secondary)]"
           }`}
           aria-live="polite"
         >
           {message}
         </p>
         {isSuccess ? (
-          <p className="mt-1 text-[9px] text-[#444] uppercase tracking-widest">
+          <p className="mt-2 text-xs text-emerald-500 uppercase tracking-widest text-center font-bold">
             Статус: заявка передана в CRM.
           </p>
         ) : null}

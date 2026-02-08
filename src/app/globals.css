@@ -1,28 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --charcoal-black: #0a0a0a;
-  --electric-blue: #0066ff;
-  --data-gray: #1a1a1a;
-  --border-color: #262626;
+  --charcoal-black: #050408; /* Более глубокий и "чернильный" фон для контраста с фиолетовым */
+  --electric-blue: #7B36FF;
+  --electric-blue-hover: #9B66FF;
+  --data-gray: #121016;
+  --border-color: #2D2833;
+  --text-secondary: #a3a3a3; /* Improved contrast from #666 */
+  --text-tertiary: #737373; /* Improved contrast from #444 */
 }
 
 @theme inline {
   --color-background: var(--charcoal-black);
   --color-foreground: #ffffff;
-  --font-sans: var(--font-open-sans);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 body {
-  background: var(--charcoal-black);
+  background-color: var(--charcoal-black);
+  background-image: linear-gradient(rgba(26, 24, 32, 0.5) 1px, transparent 1px),
+    linear-gradient(to right, rgba(26, 24, 32, 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
   color: #ffffff;
-  font-family: var(--font-open-sans), sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.6;
 }
 
 .material-symbols-outlined {
-  font-variation-settings: "FILL" 0, "wght" 200, "GRAD" 0, "opsz" 20;
-  color: #666666;
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+  color: var(--text-secondary);
 }
 
 @layer components {
@@ -32,23 +40,23 @@ body {
   }
 
   .form-input-minimal {
-    @apply block w-full bg-[#111] border border-[#222] text-xs py-2 px-3 focus:outline-none focus:border-[var(--electric-blue)] transition-colors placeholder-[#444];
+    @apply block w-full bg-[#0F0E14] border border-[#2D2833] text-sm py-3 px-4 rounded-sm focus:outline-none focus:border-[var(--electric-blue)] focus:ring-1 focus:ring-[var(--electric-blue)] focus:bg-[#15141A] transition-all placeholder-[#444] font-mono;
   }
 
   .compact-label {
-    @apply text-[10px] uppercase tracking-widest text-[#666] mb-1 block font-bold;
+    @apply text-xs font-bold font-mono uppercase tracking-wider text-[var(--text-secondary)] mb-2 block group-focus-within:text-[var(--electric-blue)] transition-colors;
   }
 
   table {
-    @apply w-full text-[11px] border-collapse;
+    @apply w-full text-sm border-collapse;
   }
 
   th {
-    @apply text-left text-[#444] font-bold uppercase py-1 border-b border-[#222];
+    @apply text-left text-[var(--text-secondary)] font-bold uppercase py-2 border-b border-[#2D2833];
   }
 
   td {
-    @apply py-1 border-b border-[#151515];
+    @apply py-2 border-b border-[#1A1820] text-[#d4d4d4];
   }
 }
 
