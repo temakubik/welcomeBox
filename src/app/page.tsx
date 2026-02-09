@@ -55,9 +55,9 @@ export default function HomePage() {
               Система регистрации Welcome Box. Доступ к заказу корпоративного
               мерча открывается после успешного прохождения периода адаптации.
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-4 w-full md:w-auto">
               <a
-                className="bg-[var(--electric-blue)] text-white px-8 py-4 text-sm font-mono font-bold uppercase tracking-wider hover:bg-[var(--electric-blue-hover)] transition-all rounded-sm shadow-[0_4px_20px_rgba(123,54,255,0.3)] hover:shadow-[0_4px_25px_rgba(123,54,255,0.5)] hover:-translate-y-0.5"
+                className="w-full md:w-auto text-center bg-[var(--electric-blue)] text-white px-8 py-4 text-sm font-mono font-bold uppercase tracking-wider hover:bg-[var(--electric-blue-hover)] transition-all rounded-sm shadow-[0_4px_20px_rgba(123,54,255,0.3)] hover:shadow-[0_4px_25px_rgba(123,54,255,0.5)] hover:-translate-y-0.5"
                 href="#registration"
               >
                 Заполнить форму
@@ -152,55 +152,77 @@ export default function HomePage() {
               Standard Issue v2.4
             </div>
           </div>
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 md:grid md:grid-cols-2 lg:grid-cols-4 pb-4 md:pb-0 [&::-webkit-scrollbar]:hidden">
-            {[
-              {
-                icon: "checkroom",
-                title: "Оверсайз худи",
-                subtitle: "Cotton / 320g",
-                image: "https://replicate.delivery/czjl/CVmgWHwwhy6BLJdyLCLCyfbuNky1pertWxvfjYC6IQdx2FLsA/out-0.webp",
-              },
-              {
-                icon: "apparel",
-                title: "Базовая футболка",
-                subtitle: "Organic Cotton",
-              },
-              {
-                icon: "battery_charging_full",
-                title: "Power Bank",
-                subtitle: "10 000 mAh / QC 3.0",
-              },
-              {
-                icon: "backpack",
-                title: "Рюкзак-роллтоп",
-                subtitle: 'Waterproof / 15.6"',
-              },
-            ].map((item) => (
-              <div
-                className="min-w-[80%] md:min-w-0 snap-center bg-[#050408] p-6 border border-[#1A1820] hover:border-[#2D2833] transition-colors group"
-                key={item.title}
-              >
-                <div className="aspect-square bg-[#0F0E14] mb-4 flex items-center justify-center rounded-sm group-hover:bg-[#15141A] transition-colors overflow-hidden relative">
-                  {item.image ? (
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
-                    />
-                  ) : (
-                    <span className="material-symbols-outlined text-5xl text-[var(--text-secondary)] group-hover:text-white transition-colors">
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="relative aspect-square md:aspect-auto md:h-full w-full overflow-hidden rounded-sm border border-[#1A1820] bg-[#050408]">
+              <img 
+                src="/box-content.jpg" 
+                alt="Состав набора" 
+                className="absolute inset-0 w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050408] to-transparent opacity-60"></div>
+              <div className="absolute bottom-6 left-6">
+                <div className="text-xs font-bold text-[var(--electric-blue)] uppercase tracking-widest mb-2">
+                  Welcome Box v2.4
+                </div>
+                <h3 className="text-xl font-bold uppercase text-white">
+                  Полная экипировка
+                </h3>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              {[
+                {
+                  icon: "checkroom",
+                  title: "Худи",
+                  subtitle: "Oversize / Cotton 320g",
+                },
+                {
+                  icon: "apparel",
+                  title: "Футболка",
+                  subtitle: "Regular / Organic Cotton",
+                },
+                {
+                  icon: "battery_charging_full",
+                  title: "Powerbank",
+                  subtitle: "10 000 mAh / QC 3.0",
+                },
+                {
+                  icon: "sticky_note_2",
+                  title: "Стикерпак",
+                  subtitle: "Vinyl / Die-cut",
+                },
+                {
+                  icon: "verified",
+                  title: "Значки",
+                  subtitle: "Metal / Enamel",
+                },
+                {
+                  icon: "cookie",
+                  title: "Вкусняшки",
+                  subtitle: "Energy Boost",
+                },
+              ].map((item) => (
+                <div
+                  className="flex items-center gap-4 p-4 border border-[#1A1820] bg-[#050408] hover:border-[#2D2833] transition-all group rounded-sm hover:translate-x-1"
+                  key={item.title}
+                >
+                  <div className="w-10 h-10 bg-[#0F0E14] flex items-center justify-center rounded-sm group-hover:bg-[#15141A] transition-colors text-[var(--text-secondary)] group-hover:text-[var(--electric-blue)]">
+                    <span className="material-symbols-outlined text-xl">
                       {item.icon}
                     </span>
-                  )}
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold uppercase text-white">
+                      {item.title}
+                    </h4>
+                    <p className="text-[10px] text-[var(--text-secondary)] uppercase tracking-wider">
+                      {item.subtitle}
+                    </p>
+                  </div>
                 </div>
-                <h4 className="text-sm font-bold uppercase text-white mb-1">
-                  {item.title}
-                </h4>
-                <p className="text-xs text-[var(--text-secondary)] uppercase">
-                  {item.subtitle}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -260,10 +282,12 @@ export default function HomePage() {
             titleEnd="Вопросы?"
             description="Служба поддержки сотрудников готова помочь."
           />
-          <div className="flex gap-4">
+          <div className="flex gap-4 w-full md:w-auto">
             <a
-              className="flex items-center gap-3 border border-[#2D2833] px-6 py-3 text-xs font-bold uppercase hover:border-[var(--electric-blue)] hover:text-[var(--electric-blue)] transition-all rounded-sm bg-[#0F0E14]"
-              href="#"
+              className="flex-1 md:flex-none justify-center flex items-center gap-3 border border-[#2D2833] px-6 py-3 text-xs font-bold uppercase hover:border-[var(--electric-blue)] hover:text-[var(--electric-blue)] transition-all rounded-sm bg-[#0F0E14]"
+              href="https://t.me/nplxdesign"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <span className="material-symbols-outlined text-[18px]">
                 forum
