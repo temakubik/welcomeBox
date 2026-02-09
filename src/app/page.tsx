@@ -284,16 +284,28 @@ export default function HomePage() {
           />
           <div className="flex gap-4 w-full md:w-auto">
             <a
-              className="flex-1 md:flex-none justify-center flex items-center gap-3 border border-[#2D2833] px-6 py-3 text-xs font-bold uppercase hover:border-[var(--electric-blue)] hover:text-[var(--electric-blue)] transition-all rounded-sm bg-[#0F0E14]"
-              href="https://t.me/nplxdesign"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="material-symbols-outlined text-[18px]">
-                forum
-              </span>
-              Telegram
-            </a>
+                className="group flex-1 md:flex-none justify-center flex items-center gap-3 border border-[#2D2833] px-6 py-3 text-xs font-bold uppercase hover:border-[var(--electric-blue)] hover:text-[var(--electric-blue)] transition-all rounded-sm bg-[#0F0E14]"
+                href="https://t.me/EvgeniyaAki"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg 
+                  width="18" 
+                  height="18" 
+                  viewBox="0 0 32 32" 
+                  fill="none" 
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="text-[var(--text-secondary)] group-hover:text-current transition-colors duration-300"
+                >
+                  <path 
+                    d="M21.1989 10.8538L13.5583 16.7042C13.5014 16.7478 13.4269 16.7614 13.3583 16.7406L4.63242 14.0973C4.42564 14.0347 4.42011 13.7439 4.62436 13.6735L27.6622 5.72725C27.8241 5.67138 27.9859 5.81161 27.9536 5.97987L24.1103 26.0047C24.0774 26.1763 23.8687 26.2449 23.7403 26.1263L15.5455 18.5547" 
+                    stroke="currentColor" 
+                    strokeWidth="2" 
+                    strokeLinecap="round"
+                  />
+                </svg>
+                Telegram
+              </a>
 
           </div>
         </div>
