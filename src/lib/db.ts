@@ -16,6 +16,7 @@ export type LeadInput = {
   firstName: string;
   lastName: string;
   phone: string;
+  email: string;
   deliveryMethod: string;
   hoodieSize: string;
   tshirtSize: string;
@@ -30,6 +31,7 @@ export type LeadRow = {
   first_name: string;
   last_name: string;
   phone: string;
+  email: string | null;
   delivery_method: string;
   address: string;
   hoodie_size: string;
@@ -59,6 +61,7 @@ export function insertLead(input: LeadInput): LeadRow {
     first_name: input.firstName,
     last_name: input.lastName,
     phone: input.phone,
+    email: input.email ?? null,
     delivery_method: input.deliveryMethod,
     address: input.address,
     hoodie_size: input.hoodieSize,
@@ -94,4 +97,27 @@ export function updateLeadStatus(id: number, status: string) {
     return true;
   }
   return false;
+}
+
+export function deleteLead(id: number) {
+  const leads = readDb();
+  const index = leads.findIndex((l) => l.id === id);
+  if (index === -1) {
+    return false;
+  }
+  leads.splice(index, 1);
+  writeDb(leads);
+  return true;
+}
+
+export function deleteLeads(ids: number[]): number {
+  if (!Array.isArray(ids) || ids.length === 0) return 0;
+  const idSet = new Set(ids.map((n) => Number(n)));
+  const leads = readDb();
+  const filtered = leads.filter((l) => !idSet.has(l.id));
+  const removed = leads.length - filtered.length;
+  if (removed > 0) {
+    writeDb(filtered);
+  }
+  return removed;
 }

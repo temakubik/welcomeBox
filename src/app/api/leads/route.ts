@@ -20,6 +20,7 @@ async function sendTelegramNotification(lead: LeadInput) {
 
 👤 <b>User:</b> ${lead.firstName} ${lead.lastName}
 📞 <b>Phone:</b> ${lead.phone}
+✉️ <b>Email:</b> ${lead.email}
 🚚 <b>Delivery:</b> ${lead.deliveryMethod}
 📍 <b>Address:</b> ${lead.address}
 👕 <b>Sizes:</b> Hoodie ${lead.hoodieSize} / T-Shirt ${lead.tshirtSize}
@@ -44,8 +45,14 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    // Basic validation
-    if (!body.firstName || !body.phone || !body.deliveryMethod || !body.hoodieSize || !body.tshirtSize) {
+    if (
+      !body.firstName ||
+      !body.phone ||
+      !body.email ||
+      !body.deliveryMethod ||
+      !body.hoodieSize ||
+      !body.tshirtSize
+    ) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
@@ -56,6 +63,7 @@ export async function POST(request: Request) {
       firstName: body.firstName,
       lastName: body.lastName,
       phone: body.phone,
+      email: body.email,
       deliveryMethod: body.deliveryMethod,
       address: body.address,
       hoodieSize: body.hoodieSize,

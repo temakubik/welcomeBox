@@ -4,14 +4,48 @@ import { LeadRow } from "./db";
 
 export async function appendToSheet(lead: LeadRow) {
   const settings = getSettings();
-  const { enabled, spreadsheetId, clientEmail, privateKey } = settings.googleSheets;
+  const { enabled, spreadsheetId, clientEmail, privateKey, webhookUrl } = settings.googleSheets;
 
-  if (!enabled || !spreadsheetId || !clientEmail || !privateKey) {
+  if (!enabled) {
     return;
   }
 
   try {
-    // Fix private key formatting if needed (replace literal \n with actual newlines)
+    if (webhookUrl) {
+      console.log("Appending lead to Apps Script webhook", { webhookUrl, id: lead.id });
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: lead.id,
+          createdAt: lead.created_at,
+          status: lead.status,
+          firstName: lead.first_name,
+          lastName: lead.last_name,
+          phone: lead.phone,
+          email: lead.email ?? "",
+          deliveryMethod: lead.delivery_method,
+          address: lead.address,
+          hoodieSize: lead.hoodie_size,
+          tshirtSize: lead.tshirt_size,
+          source: lead.source,
+        }),
+      });
+
+      const preview = await response.text().catch(() => "");
+      console.log("Apps Script webhook response", {
+        status: response.status,
+        ok: response.ok,
+        preview: preview.slice(0, 120),
+      });
+
+      return;
+    }
+
+    if (!spreadsheetId || !clientEmail || !privateKey) {
+      return;
+    }
+
     const formattedKey = privateKey.replace(/\\n/g, "\n");
 
     const auth = new google.auth.GoogleAuth({

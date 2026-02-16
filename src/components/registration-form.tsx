@@ -6,6 +6,7 @@ type FormState = {
   name: string;
   surname: string;
   phone: string;
+  email: string;
   delivery: "yandex" | "cdek";
   address: string;
   hoodieSize: "S" | "M" | "L" | "XL";
@@ -16,6 +17,7 @@ const emptyState: FormState = {
   name: "",
   surname: "",
   phone: "",
+  email: "",
   delivery: "yandex",
   address: "",
   hoodieSize: "S",
@@ -28,6 +30,26 @@ export function RegistrationForm() {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [message, setMessage] = useState("");
+
+  const formatPhoneRu = (value: string) => {
+    const digits = value.replace(/\D/g, "");
+    let d = digits;
+    if (d.startsWith("8")) d = "7" + d.slice(1);
+    if (!d.startsWith("7")) d = "7" + d;
+    const p = d.slice(1);
+    let out = "+7";
+    if (p.length > 0) out += " (" + p.slice(0, 3);
+    if (p.length >= 3) out += ") ";
+    if (p.length > 3) out += p.slice(3, 6);
+    if (p.length >= 6) out += "-";
+    if (p.length > 6) out += p.slice(6, 8);
+    if (p.length >= 8) out += "-";
+    if (p.length > 8) out += p.slice(8, 10);
+    return out;
+  };
+
+  const maskEmail = (value: string) =>
+    value.replace(/\s+/g, "").toLowerCase().replace(/[^a-z0-9@._+-]/g, "");
 
   const isBusy = status === "submitting";
   const isSuccess = status === "success";
@@ -47,6 +69,13 @@ export function RegistrationForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const phoneDigits = form.phone.replace(/\D/g, "");
+    if (phoneDigits.length < 11) {
+      setStatus("error");
+      setMessage("Введите телефон полностью в формате +7 (XXX) XXX-XX-XX.");
+      return;
+    }
+
     setStatus("submitting");
     setMessage("");
 
@@ -54,7 +83,17 @@ export function RegistrationForm() {
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          firstName: form.name,
+          lastName: form.surname,
+          phone: form.phone,
+          email: form.email,
+          deliveryMethod: form.delivery,
+          address: form.address,
+          hoodieSize: form.hoodieSize,
+          tshirtSize: form.tshirtSize,
+          source: "web",
+        }),
       });
 
       const payload = await response.json().catch(() => ({}));
@@ -120,9 +159,11 @@ export function RegistrationForm() {
             name="phone"
             placeholder="+7 (___) ___-__-__"
             type="tel"
+            inputMode="tel"
+            maxLength={18}
             required
             value={form.phone}
-            onChange={(event) => updateField("phone", event.target.value)}
+            onChange={(event) => updateField("phone", formatPhoneRu(event.target.value))}
           />
         </div>
         <div>
@@ -156,6 +197,24 @@ export function RegistrationForm() {
             </label>
           </div>
         </div>
+      </div>
+
+      <div className="group">
+        <label className="compact-label" htmlFor="email">
+          Email
+        </label>
+        <input
+          className="form-input-minimal"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          type="email"
+          inputMode="email"
+          pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
+          required
+          value={form.email}
+          onChange={(event) => updateField("email", maskEmail(event.target.value))}
+        />
       </div>
 
       <div className="group">

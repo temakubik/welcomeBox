@@ -18,6 +18,7 @@ export type Settings = {
     spreadsheetId: string;
     clientEmail: string;
     privateKey: string;
+    webhookUrl: string;
   };
 };
 
@@ -31,6 +32,7 @@ const defaultSettings: Settings = {
     spreadsheetId: "",
     clientEmail: "",
     privateKey: "",
+    webhookUrl: "",
   },
 };
 

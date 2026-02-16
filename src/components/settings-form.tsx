@@ -3,11 +3,70 @@
 import { useState, useEffect } from "react";
 import type { Settings } from "@/lib/settings";
 
+const APPS_SCRIPT_SNIPPET = `function doPost(e) {
+  try {
+    var payload = {};
+
+    if (e && e.postData && e.postData.contents) {
+      payload = JSON.parse(e.postData.contents);
+    } else if (e && e.parameter && e.parameter.payload) {
+      payload = JSON.parse(e.parameter.payload);
+    } else {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: 'No body' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('Ответы на форму');
+
+    if (!sheet) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: 'Sheet not found' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var fio = [payload.firstName || '', payload.lastName || '']
+      .filter(function (x) { return x && x.trim(); })
+      .join(' ')
+      .trim();
+
+    var method =
+      payload.deliveryMethod === 'cdek'
+        ? 'СДЭК'
+        : payload.deliveryMethod === 'yandex'
+        ? 'Яндекс'
+        : String(payload.deliveryMethod || '');
+
+    var row = [
+      new Date(),
+      payload.email || '',
+      fio,
+      payload.phone || '',
+      method,
+      payload.address || '',
+      payload.hoodieSize || '',
+      payload.tshirtSize || ''
+    ];
+
+    sheet.appendRow(row);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
 export function SettingsForm() {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     fetch("/api/admin/settings")
@@ -67,6 +126,14 @@ export function SettingsForm() {
 
   if (loading) return <div className="text-[var(--text-secondary)]">Loading settings...</div>;
   if (!settings) return <div className="text-red-400">Error loading settings.</div>;
+
+  const copySnippet = async () => {
+    try {
+      await navigator.clipboard.writeText(APPS_SCRIPT_SNIPPET);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {}
+  };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8 max-w-2xl">
@@ -128,48 +195,46 @@ export function SettingsForm() {
           <div className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="group">
               <label className="block text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-                Spreadsheet ID
+                Apps Script Webhook URL
               </label>
               <input
                 type="text"
-                className="w-full bg-[#050408] border border-[#2D2833] rounded-sm p-3 text-white focus:border-[var(--electric-blue)] outline-none transition-colors font-mono text-sm"
-                value={settings.googleSheets.spreadsheetId}
-                onChange={(e) => updateGoogle("spreadsheetId", e.target.value)}
-                placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvEbrupQ"
+                className="w-full bg-[#050408] border border-[#2D2833] rounded-sm p-3 text-white focus:border-[var(--electric-blue)] outline-none transition-colors font-mono text-xs"
+                value={settings.googleSheets.webhookUrl}
+                onChange={(e) => updateGoogle("webhookUrl", e.target.value)}
+                placeholder="https://script.google.com/macros/s/XXXX/exec"
               />
               <p className="text-[10px] text-[var(--text-secondary)] mt-1">
-                From URL: docs.google.com/spreadsheets/d/<b>SPREADSHEET_ID</b>/edit
-              </p>
-            </div>
-            
-            <div className="group">
-              <label className="block text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-                Service Account Email
-              </label>
-              <input
-                type="text"
-                className="w-full bg-[#050408] border border-[#2D2833] rounded-sm p-3 text-white focus:border-[var(--electric-blue)] outline-none transition-colors font-mono text-sm"
-                value={settings.googleSheets.clientEmail}
-                onChange={(e) => updateGoogle("clientEmail", e.target.value)}
-                placeholder="service-account@project.iam.gserviceaccount.com"
-              />
-              <p className="text-[10px] text-[var(--text-secondary)] mt-1">
-                Share your spreadsheet with this email with 'Editor' access.
+                URL развернутого Web App в Apps Script.
               </p>
             </div>
 
             <div className="group">
-              <label className="block text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-                Private Key
-              </label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)]">
+                  Apps Script код для Google Sheets
+                </label>
+                <div className="flex items-center gap-2">
+                  {copied ? (
+                    <span className="text-[10px] uppercase font-bold text-emerald-400">Скопировано</span>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={copySnippet}
+                    title="Скопировать скрипт"
+                    className="p-1 rounded-sm border border-[#2D2833] text-[var(--text-secondary)] hover:border-[var(--electric-blue)] hover:text-white transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-sm">content_copy</span>
+                  </button>
+                </div>
+              </div>
               <textarea
-                className="w-full bg-[#050408] border border-[#2D2833] rounded-sm p-3 text-white focus:border-[var(--electric-blue)] outline-none transition-colors font-mono text-xs h-32"
-                value={settings.googleSheets.privateKey}
-                onChange={(e) => updateGoogle("privateKey", e.target.value)}
-                placeholder="-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC..."
+                className="w-full bg-[#050408] border border-[#2D2833] rounded-sm p-3 text-white font-mono text-[11px] leading-snug h-80"
+                readOnly
+                value={APPS_SCRIPT_SNIPPET}
               />
               <p className="text-[10px] text-[var(--text-secondary)] mt-1">
-                Copy the full private key from your service account JSON file.
+                Скопируй этот код в редактор Apps Script, разверни Web App и вставь URL выше.
               </p>
             </div>
           </div>
