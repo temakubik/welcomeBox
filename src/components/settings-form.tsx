@@ -38,11 +38,16 @@ const APPS_SCRIPT_SNIPPET = `function doPost(e) {
         ? 'Яндекс'
         : String(payload.deliveryMethod || '');
 
+    var phone = payload.phone || '';
+    if (phone && phone[0] === '+') {
+      phone = "'" + phone;
+    }
+
     var row = [
       new Date(),
       payload.email || '',
       fio,
-      payload.phone || '',
+      phone,
       method,
       payload.address || '',
       payload.hoodieSize || '',
