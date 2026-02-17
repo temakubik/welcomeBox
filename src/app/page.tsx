@@ -7,16 +7,17 @@ import fs from "fs";
 import path from "path";
 
 const hoodieSizes = [
-  { size: "S", width: "510", length: "670" },
-  { size: "M", width: "540", length: "690" },
-  { size: "L", width: "570", length: "710" },
-  { size: "XL", width: "600", length: "730" },
+  { size: "S (44-46)", width: "510", length: "670" },
+  { size: "M (46-48)", width: "540", length: "690" },
+  { size: "L (48-50)", width: "570", length: "710" },
+  { size: "XL (50-52)", width: "600", length: "730" },
 ];
 
 const tshirtSizes = [
-  { size: "S", width: "490", length: "680" },
-  { size: "M", width: "520", length: "700" },
-  { size: "L", width: "550", length: "720" },
+  { size: "S (44-46)", width: "490", length: "680" },
+  { size: "M (46-48)", width: "520", length: "700" },
+  { size: "L (48-50)", width: "550", length: "720" },
+  { size: "XL (50-52)", width: "580", length: "740" },
 ];
 
 export default function HomePage() {
