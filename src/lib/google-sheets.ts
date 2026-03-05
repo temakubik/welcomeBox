@@ -59,9 +59,14 @@ export async function appendToSheet(lead: LeadRow) {
 
     const sheets = google.sheets({ version: "v4", auth });
 
+    // For debugging: log the lead object
+    console.log("Appending to sheet, lead data:", JSON.stringify(lead, null, 2));
+
     const fullName = [lead.last_name, lead.first_name, lead.middle_name]
       .filter(Boolean)
       .join(" ");
+    
+    console.log("Constructed fullName:", fullName);
 
     const values = [
       [
