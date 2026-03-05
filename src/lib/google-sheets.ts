@@ -59,27 +59,29 @@ export async function appendToSheet(lead: LeadRow) {
 
     const sheets = google.sheets({ version: "v4", auth });
 
+    const fullName = [lead.last_name, lead.first_name, lead.middle_name]
+      .filter(Boolean)
+      .join(" ");
+
     const values = [
       [
-        lead.id,
-        new Date(lead.created_at).toLocaleString("ru-RU"),
-        lead.status,
-        lead.first_name,
-        lead.last_name,
-        lead.middle_name || "",
-        lead.phone,
-        lead.email || "",
-        lead.delivery_method,
-        lead.address,
-        lead.hoodie_size,
-        lead.tshirt_size,
-        lead.source || "",
+        new Date(lead.created_at).toLocaleString("ru-RU"), // A: Отметка времени
+        lead.email || "",                                  // B: Адрес электронной почты
+        fullName,                                          // C: ФИО
+        lead.phone,                                        // D: Телефон
+        lead.delivery_method,                              // E: Выбери метод доставки
+        lead.address,                                      // F: Укажи адрес удобного ПВЗ
+        lead.hoodie_size,                                  // G: Размер Худи
+        lead.tshirt_size,                                  // H: Размер Футболки
+        lead.id,                                           // I: ID (скрытое поле для идентификации)
+        lead.source || "",                                 // J: Источник
+        lead.status,                                       // K: Статус
       ],
     ];
 
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: "Sheet1!A:M", // Assuming Sheet1, appending to columns A-M
+      range: "Sheet1!A:K", // Appending to columns A-K
       valueInputOption: "USER_ENTERED",
       requestBody: {
         values,

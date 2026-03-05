@@ -135,6 +135,20 @@ export function RegistrationForm() {
           />
         </div>
         <div className="group">
+          <label className="compact-label" htmlFor="middleName">
+            Отчество
+          </label>
+          <input
+            className="form-input-minimal"
+            id="middleName"
+            name="middleName"
+            placeholder="Введите отчество"
+            type="text"
+            value={form.middleName}
+            onChange={(event) => updateField("middleName", event.target.value)}
+          />
+        </div>
+        <div className="group">
           <label className="compact-label" htmlFor="surname">
             Фамилия
           </label>
@@ -147,20 +161,6 @@ export function RegistrationForm() {
             required
             value={form.surname}
             onChange={(event) => updateField("surname", event.target.value)}
-          />
-        </div>
-        <div className="group">
-          <label className="compact-label" htmlFor="middleName">
-            Отчество
-          </label>
-          <input
-            className="form-input-minimal"
-            id="middleName"
-            name="middleName"
-            placeholder="Введите отчество"
-            type="text"
-            value={form.middleName}
-            onChange={(event) => updateField("middleName", event.target.value)}
           />
         </div>
         <div className="group">
