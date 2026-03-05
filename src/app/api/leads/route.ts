@@ -18,7 +18,7 @@ async function sendTelegramNotification(lead: LeadInput) {
   const message = `
 📦 <b>New Welcome Box Request</b>
 
-👤 <b>User:</b> ${lead.firstName} ${lead.lastName}
+👤 <b>User:</b> ${lead.lastName} ${lead.firstName} ${lead.middleName ? lead.middleName + " " : ""}
 📞 <b>Phone:</b> ${lead.phone}
 ✉️ <b>Email:</b> ${lead.email}
 🚚 <b>Delivery:</b> ${lead.deliveryMethod}
@@ -62,6 +62,7 @@ export async function POST(request: Request) {
     const leadInput: LeadInput = {
       firstName: body.firstName,
       lastName: body.lastName,
+      middleName: body.middleName,
       phone: body.phone,
       email: body.email,
       deliveryMethod: body.deliveryMethod,

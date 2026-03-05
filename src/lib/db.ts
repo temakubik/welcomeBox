@@ -15,6 +15,7 @@ if (!fs.existsSync(dbPath)) {
 export type LeadInput = {
   firstName: string;
   lastName: string;
+  middleName?: string;
   phone: string;
   email: string;
   deliveryMethod: string;
@@ -30,6 +31,7 @@ export type LeadRow = {
   created_at: string;
   first_name: string;
   last_name: string;
+  middle_name: string | null;
   phone: string;
   email: string | null;
   delivery_method: string;
@@ -60,6 +62,7 @@ export function insertLead(input: LeadInput): LeadRow {
     created_at: new Date().toISOString(),
     first_name: input.firstName,
     last_name: input.lastName,
+    middle_name: input.middleName ?? null,
     phone: input.phone,
     email: input.email ?? null,
     delivery_method: input.deliveryMethod,

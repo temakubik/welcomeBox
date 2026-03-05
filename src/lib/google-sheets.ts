@@ -22,6 +22,7 @@ export async function appendToSheet(lead: LeadRow) {
           status: lead.status,
           firstName: lead.first_name,
           lastName: lead.last_name,
+          middleName: lead.middle_name,
           phone: lead.phone,
           email: lead.email ?? "",
           deliveryMethod: lead.delivery_method,
@@ -65,7 +66,9 @@ export async function appendToSheet(lead: LeadRow) {
         lead.status,
         lead.first_name,
         lead.last_name,
+        lead.middle_name || "",
         lead.phone,
+        lead.email || "",
         lead.delivery_method,
         lead.address,
         lead.hoodie_size,
@@ -76,7 +79,7 @@ export async function appendToSheet(lead: LeadRow) {
 
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: "Sheet1!A:K", // Assuming Sheet1, appending to columns A-K
+      range: "Sheet1!A:M", // Assuming Sheet1, appending to columns A-M
       valueInputOption: "USER_ENTERED",
       requestBody: {
         values,

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 type FormState = {
   name: string;
   surname: string;
+  middleName: string;
   phone: string;
   email: string;
   delivery: "yandex" | "cdek";
@@ -16,6 +17,7 @@ type FormState = {
 const emptyState: FormState = {
   name: "",
   surname: "",
+  middleName: "",
   phone: "",
   email: "",
   delivery: "yandex",
@@ -86,6 +88,7 @@ export function RegistrationForm() {
         body: JSON.stringify({
           firstName: form.name,
           lastName: form.surname,
+          middleName: form.middleName,
           phone: form.phone,
           email: form.email,
           deliveryMethod: form.delivery,
@@ -115,7 +118,7 @@ export function RegistrationForm() {
 
   return (
     <form className="space-y-8" onSubmit={handleSubmit}>
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <div className="group">
           <label className="compact-label" htmlFor="name">
             Имя
@@ -144,6 +147,37 @@ export function RegistrationForm() {
             required
             value={form.surname}
             onChange={(event) => updateField("surname", event.target.value)}
+          />
+        </div>
+        <div className="group">
+          <label className="compact-label" htmlFor="middleName">
+            Отчество
+          </label>
+          <input
+            className="form-input-minimal"
+            id="middleName"
+            name="middleName"
+            placeholder="Введите отчество"
+            type="text"
+            value={form.middleName}
+            onChange={(event) => updateField("middleName", event.target.value)}
+          />
+        </div>
+        <div className="group">
+          <label className="compact-label" htmlFor="email">
+            Email
+          </label>
+          <input
+            className="form-input-minimal"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            type="email"
+            inputMode="email"
+            pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
+            required
+            value={form.email}
+            onChange={(event) => updateField("email", maskEmail(event.target.value))}
           />
         </div>
       </div>
@@ -197,24 +231,6 @@ export function RegistrationForm() {
             </label>
           </div>
         </div>
-      </div>
-
-      <div className="group">
-        <label className="compact-label" htmlFor="email">
-          Email
-        </label>
-        <input
-          className="form-input-minimal"
-          id="email"
-          name="email"
-          placeholder="you@example.com"
-          type="email"
-          inputMode="email"
-          pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
-          required
-          value={form.email}
-          onChange={(event) => updateField("email", maskEmail(event.target.value))}
-        />
       </div>
 
       <div className="group">

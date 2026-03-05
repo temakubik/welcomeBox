@@ -206,7 +206,7 @@ export function LeadsDashboard({ initialLeads }: LeadsDashboardProps) {
                     </select>
                   </td>
                   <td className="py-3 px-4 font-bold text-white">
-                    {lead.first_name} {lead.last_name}
+                    {lead.last_name} {lead.first_name} {lead.middle_name}
                   </td>
                   <td className="py-3 px-4 font-mono text-[var(--electric-blue)]">{lead.phone}</td>
                   <td className="py-3 px-4 font-mono text-xs text-[var(--text-secondary)]">
@@ -289,7 +289,7 @@ export function LeadsDashboard({ initialLeads }: LeadsDashboardProps) {
               </div>
 
               <h3 className="text-lg font-bold text-white mb-1">
-                {lead.first_name} {lead.last_name}
+                {lead.last_name} {lead.first_name} {lead.middle_name}
               </h3>
               <p className="font-mono text-sm text-[var(--electric-blue)] mb-1">{lead.phone}</p>
               <p className="font-mono text-xs text-[var(--text-secondary)] mb-4">
