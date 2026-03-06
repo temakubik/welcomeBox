@@ -117,14 +117,14 @@ export function RegistrationForm() {
   };
 
   return (
-    <form className="space-y-8" onSubmit={handleSubmit}>
-      <div className="grid grid-cols-1 gap-6">
+    <form className="space-y-4" onSubmit={handleSubmit}>
+      <div className="grid grid-cols-1 gap-3">
         <div className="group">
           <label className="compact-label" htmlFor="name">
             Имя
           </label>
           <input
-            className="form-input-minimal"
+            className="form-input-minimal py-2"
             id="name"
             name="name"
             placeholder="Введите имя"
@@ -139,7 +139,7 @@ export function RegistrationForm() {
             Отчество
           </label>
           <input
-            className="form-input-minimal"
+            className="form-input-minimal py-2"
             id="middleName"
             name="middleName"
             placeholder="Введите отчество"
@@ -153,7 +153,7 @@ export function RegistrationForm() {
             Фамилия
           </label>
           <input
-            className="form-input-minimal"
+            className="form-input-minimal py-2"
             id="surname"
             name="surname"
             placeholder="Введите фамилию"
@@ -168,7 +168,7 @@ export function RegistrationForm() {
             Email
           </label>
           <input
-            className="form-input-minimal"
+            className="form-input-minimal py-2"
             id="email"
             name="email"
             placeholder="you@example.com"
@@ -182,13 +182,13 @@ export function RegistrationForm() {
         </div>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 gap-3">
         <div className="group">
           <label className="compact-label" htmlFor="phone">
             Телефон
           </label>
           <input
-            className="form-input-minimal"
+            className="form-input-minimal py-2"
             id="phone"
             name="phone"
             placeholder="+7 (___) ___-__-__"
@@ -212,7 +212,7 @@ export function RegistrationForm() {
                 checked={form.delivery === "yandex"}
                 onChange={() => updateField("delivery", "yandex")}
               />
-              <div className="text-center py-3 border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
+              <div className="text-center py-2 border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
                 Яндекс
               </div>
             </label>
@@ -225,7 +225,7 @@ export function RegistrationForm() {
                 checked={form.delivery === "cdek"}
                 onChange={() => updateField("delivery", "cdek")}
               />
-              <div className="text-center py-3 border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
+              <div className="text-center py-2 border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
                 СДЭК
               </div>
             </label>
@@ -238,7 +238,7 @@ export function RegistrationForm() {
           Адрес ПВЗ (Пункт Выдачи Заказов)
         </label>
         <textarea
-          className="form-input-minimal min-h-[100px] resize-y py-3"
+          className="form-input-minimal min-h-[60px] resize-y py-2"
           id="address"
           name="address"
           placeholder="Введите полный адрес пункта выдачи..."
@@ -248,14 +248,14 @@ export function RegistrationForm() {
         />
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 gap-3">
         <div className="group">
           <label className="compact-label" htmlFor="hoodieSize">
             Размер худи
           </label>
           <div className="relative">
             <select
-              className="form-input-minimal uppercase appearance-none cursor-pointer"
+              className="form-input-minimal uppercase appearance-none cursor-pointer py-2"
               id="hoodieSize"
               name="hoodieSize"
               value={form.hoodieSize}
@@ -281,7 +281,7 @@ export function RegistrationForm() {
           </label>
           <div className="relative">
             <select
-              className="form-input-minimal uppercase appearance-none cursor-pointer"
+              className="form-input-minimal uppercase appearance-none cursor-pointer py-2"
               id="tshirtSize"
               name="tshirtSize"
               value={form.tshirtSize}

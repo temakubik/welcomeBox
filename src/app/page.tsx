@@ -49,7 +49,7 @@ export default function HomePage() {
             <h1 className="text-5xl md:text-7xl font-bold uppercase leading-tight mb-6 tracking-tight">
               Добро пожаловать <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#ccc] to-[#888]">
-                в команду!
+                в консоль
               </span>
             </h1>
             <p className="text-lg text-[var(--text-secondary)] max-w-xl mb-10 leading-relaxed font-light">
