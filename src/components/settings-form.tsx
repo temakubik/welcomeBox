@@ -26,7 +26,7 @@ const APPS_SCRIPT_SNIPPET = `function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    var fio = [payload.firstName || '', payload.lastName || '']
+    var fio = [payload.lastName || '', payload.firstName || '', payload.middleName || '']
       .filter(function (x) { return x && x.trim(); })
       .join(' ')
       .trim();
@@ -51,7 +51,10 @@ const APPS_SCRIPT_SNIPPET = `function doPost(e) {
       method,
       payload.address || '',
       payload.hoodieSize || '',
-      payload.tshirtSize || ''
+      payload.tshirtSize || '',
+      payload.id || '',
+      payload.source || '',
+      payload.status || ''
     ];
 
     sheet.appendRow(row);
