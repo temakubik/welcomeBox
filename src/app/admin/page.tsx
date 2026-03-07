@@ -38,7 +38,7 @@ export default async function AdminPage() {
               <span className="text-[var(--electric-blue)]">Panel</span>
             </h1>
             <p className="text-[var(--text-secondary)] font-mono text-sm tracking-widest uppercase">
-              Welcome Box Management v4.1
+              Welcome Box Management v4.2
             </p>
           </div>
           <form action={logout}>

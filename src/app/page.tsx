@@ -319,7 +319,7 @@ export default function HomePage() {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               System Online
             </span>
-            <span>v4.0.1 (Stable)</span>
+            <span>v4.2 (Stable)</span>
           </div>
           <div className="flex items-center gap-4">
              <a href="/admin" className="text-[var(--text-tertiary)] hover:text-white transition-colors cursor-pointer" title="Admin Access">

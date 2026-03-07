@@ -163,6 +163,9 @@ export function RegistrationForm() {
             onChange={(event) => updateField("surname", event.target.value)}
           />
         </div>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-3">
         <div className="group">
           <label className="compact-label" htmlFor="email">
             Email
@@ -180,9 +183,6 @@ export function RegistrationForm() {
             onChange={(event) => updateField("email", maskEmail(event.target.value))}
           />
         </div>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-3">
         <div className="group">
           <label className="compact-label" htmlFor="phone">
             Телефон
@@ -200,37 +200,6 @@ export function RegistrationForm() {
             onChange={(event) => updateField("phone", formatPhoneRu(event.target.value))}
           />
         </div>
-        <div>
-          <span className="compact-label">Способ доставки</span>
-          <div className="flex gap-4">
-            <label className="flex-1 relative cursor-pointer group">
-              <input
-                className="hidden peer"
-                name="delivery"
-                type="radio"
-                value="yandex"
-                checked={form.delivery === "yandex"}
-                onChange={() => updateField("delivery", "yandex")}
-              />
-              <div className="text-center py-2 border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
-                Яндекс
-              </div>
-            </label>
-            <label className="flex-1 relative cursor-pointer group">
-              <input
-                className="hidden peer"
-                name="delivery"
-                type="radio"
-                value="cdek"
-                checked={form.delivery === "cdek"}
-                onChange={() => updateField("delivery", "cdek")}
-              />
-              <div className="text-center py-2 border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
-                СДЭК
-              </div>
-            </label>
-          </div>
-        </div>
       </div>
 
       <div className="group">
@@ -246,6 +215,38 @@ export function RegistrationForm() {
           value={form.address}
           onChange={(event) => updateField("address", event.target.value)}
         />
+      </div>
+
+      <div>
+        <span className="compact-label">Способ доставки</span>
+        <div className="grid grid-cols-2 gap-4">
+          <label className="relative cursor-pointer group">
+            <input
+              className="hidden peer"
+              name="delivery"
+              type="radio"
+              value="yandex"
+              checked={form.delivery === "yandex"}
+              onChange={() => updateField("delivery", "yandex")}
+            />
+            <div className="h-[38px] flex items-center justify-center border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
+              Яндекс
+            </div>
+          </label>
+          <label className="relative cursor-pointer group">
+            <input
+              className="hidden peer"
+              name="delivery"
+              type="radio"
+              value="cdek"
+              checked={form.delivery === "cdek"}
+              onChange={() => updateField("delivery", "cdek")}
+            />
+            <div className="h-[38px] flex items-center justify-center border border-[#2D2833] text-xs font-mono uppercase font-bold peer-checked:bg-[var(--electric-blue)] peer-checked:border-[var(--electric-blue)] peer-checked:text-white transition-all bg-[#0F0E14] hover:border-[var(--electric-blue)] rounded-sm text-[var(--text-secondary)] peer-checked:shadow-[0_0_15px_rgba(123,54,255,0.3)]">
+              СДЭК
+            </div>
+          </label>
+        </div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-3">
