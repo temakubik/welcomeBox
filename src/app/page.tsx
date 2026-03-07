@@ -42,8 +42,8 @@ export default function HomePage() {
       <header className="data-block py-24 md:py-32 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16 relative z-10">
           <div className="flex-1">
-            <div className="inline-flex items-center gap-2 border border-[#23A852] text-[#23A852] text-[10px] font-mono font-bold px-3 py-1 mb-8 uppercase tracking-widest rounded-full bg-[rgba(35,168,82,0.05)] shadow-[0_0_15px_rgba(35,168,82,0.2)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#23A852] animate-pulse shadow-[0_0_8px_rgba(35,168,82,0.8)]"></span>
+            <div className="inline-flex items-center gap-2 border border-[#EAB308] text-[#EAB308] text-[10px] font-mono font-bold px-3 py-1 mb-8 uppercase tracking-widest rounded-full bg-[rgba(234,179,8,0.05)] shadow-[0_0_15px_rgba(234,179,8,0.2)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#EAB308] animate-pulse shadow-[0_0_8px_rgba(234,179,8,0.8)]"></span>
               интеграция пройдена успешно
             </div>
             <h1 className="text-5xl md:text-7xl font-bold uppercase leading-tight mb-6 tracking-tight">
