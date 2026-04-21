@@ -6,9 +6,15 @@ import { redirect } from "next/navigation";
 export async function login(_prevState: unknown, formData: FormData) {
   const password = formData.get("password");
   
-  // Hardcoded password for now as requested "password for entry"
-  // In a real app, use process.env.ADMIN_PASSWORD
-  if (password === "vibe") {
+  const configuredPassword = process.env.ADMIN_PASSWORD;
+
+  if (!configuredPassword && process.env.NODE_ENV === "production") {
+    return { success: false, error: "Server misconfigured: ADMIN_PASSWORD is not set" };
+  }
+
+  const expectedPassword = configuredPassword ?? "vibe";
+
+  if (password === expectedPassword) {
     const cookieStore = await cookies();
     cookieStore.set("admin_session", "true", { 
       httpOnly: true, 
