@@ -60,6 +60,7 @@ export default function Gallery() {
                   fill
                   className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  unoptimized
                 />
               </div>
 
