@@ -22,7 +22,7 @@ export default async function AdminPage() {
       (a, b) =>
         new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
     );
-  } catch (error) {
+  } catch {
     errorMessage = "Ошибка чтения базы данных";
   }
 

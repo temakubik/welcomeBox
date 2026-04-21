@@ -49,7 +49,7 @@ export function getSettings(): Settings {
       telegram: { ...defaultSettings.telegram, ...(parsed.telegram || {}) },
       googleSheets: { ...defaultSettings.googleSheets, ...(parsed.googleSheets || {}) },
     };
-  } catch (error) {
+  } catch {
     return defaultSettings;
   }
 }

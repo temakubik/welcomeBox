@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     // Basic validation could be added here
     saveSettings(payload);
     return NextResponse.json({ ok: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to save settings" },
       { status: 500 }

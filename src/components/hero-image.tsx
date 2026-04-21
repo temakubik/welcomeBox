@@ -1,21 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 type HeroImageProps = {
   images: string[];
 };
 
 export function HeroImage({ images }: HeroImageProps) {
-  const [currentImage, setCurrentImage] = useState<string>("");
   const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    // Pick a random image on mount
-    const randomIndex = Math.floor(Math.random() * images.length);
-    setCurrentImage(images[randomIndex]);
-    setIsLoaded(true);
-  }, [images]);
+  const currentImage = images[0] ?? "";
 
   return (
     <div className="aspect-[16/10] bg-[#0F0E14] border border-[#2D2833] overflow-hidden relative group rounded-sm shadow-2xl">
@@ -30,6 +23,7 @@ export function HeroImage({ images }: HeroImageProps) {
           alt="Branded Welcome Box"
           className={`w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-80 group-hover:opacity-100 ${isLoaded ? 'scale-100' : 'scale-105 blur-sm'}`}
           src={`/hero/${currentImage}`}
+          onLoad={() => setIsLoaded(true)}
         />
       )}
       

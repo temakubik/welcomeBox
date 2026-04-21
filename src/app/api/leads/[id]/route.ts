@@ -28,7 +28,7 @@ export async function PATCH(
     }
 
     return NextResponse.json({ ok: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to update status" },
       { status: 500 }
@@ -37,7 +37,7 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  request: Request,
+  _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
@@ -52,7 +52,7 @@ export async function DELETE(
     }
 
     return NextResponse.json({ ok: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to delete lead" },
       { status: 500 }

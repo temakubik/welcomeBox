@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { insertLead, type LeadInput, listLeads } from "@/lib/db";
+import { insertLead, type LeadInput } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { appendToSheet } from "@/lib/google-sheets";
 
@@ -44,7 +44,6 @@ async function sendTelegramNotification(lead: LeadInput) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    console.log("Received lead body:", JSON.stringify(body, null, 2));
 
     if (
       !body.firstName ||

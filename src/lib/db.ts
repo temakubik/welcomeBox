@@ -46,7 +46,7 @@ function readDb(): LeadRow[] {
   try {
     const data = fs.readFileSync(dbPath, "utf-8");
     return JSON.parse(data) as LeadRow[];
-  } catch (error) {
+  } catch {
     return [];
   }
 }

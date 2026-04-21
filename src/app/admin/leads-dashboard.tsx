@@ -103,10 +103,6 @@ export function LeadsDashboard({ initialLeads }: LeadsDashboardProps) {
     return statusOptions.find((s) => s.value === status)?.color || "bg-gray-500/20 text-gray-400 border-gray-500/30";
   };
 
-  const getStatusLabel = (status: string) => {
-    return statusOptions.find((s) => s.value === status)?.label || status;
-  };
-
   return (
     <div>
       <div className="flex justify-end mb-6 gap-2">
@@ -136,7 +132,7 @@ export function LeadsDashboard({ initialLeads }: LeadsDashboardProps) {
 
       {leads.length === 0 ? (
         <div className="border border-[#2D2833] bg-[#0A090E] p-8 text-center text-[#666] uppercase tracking-widest">
-          // NO DATA FOUND //
+          NO DATA FOUND
         </div>
       ) : viewMode === "table" ? (
         <div className="overflow-x-auto border border-[#2D2833] bg-[#0A090E]">

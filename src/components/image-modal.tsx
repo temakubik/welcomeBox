@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
 
 type ImageModalProps = {
@@ -11,11 +11,9 @@ type ImageModalProps = {
 };
 
 export function ImageModal({ isOpen, onClose, imageSrc, altText }: ImageModalProps) {
-  const [mounted, setMounted] = useState(false);
-
   useEffect(() => {
-    setMounted(true);
-    
+    if (typeof document === "undefined") return;
+
     if (isOpen) {
       document.body.style.overflow = "hidden";
     } else {
@@ -27,7 +25,7 @@ export function ImageModal({ isOpen, onClose, imageSrc, altText }: ImageModalPro
     };
   }, [isOpen]);
 
-  if (!mounted || !isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
   return createPortal(
     <div 

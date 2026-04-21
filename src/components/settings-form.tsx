@@ -109,14 +109,17 @@ export function SettingsForm() {
       } else {
         setMessage("Failed to save settings.");
       }
-    } catch (error) {
+    } catch {
       setMessage("Error saving settings.");
     } finally {
       setSaving(false);
     }
   };
 
-  const updateTelegram = (field: keyof Settings["telegram"], value: string) => {
+  const updateTelegram = <K extends keyof Settings["telegram"]>(
+    field: K,
+    value: Settings["telegram"][K],
+  ) => {
     if (!settings) return;
     setSettings({
       ...settings,
@@ -124,7 +127,10 @@ export function SettingsForm() {
     });
   };
 
-  const updateGoogle = (field: keyof Settings["googleSheets"], value: any) => {
+  const updateGoogle = <K extends keyof Settings["googleSheets"]>(
+    field: K,
+    value: Settings["googleSheets"][K],
+  ) => {
     if (!settings) return;
     setSettings({
       ...settings,

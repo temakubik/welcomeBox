@@ -36,7 +36,7 @@ export default function Gallery() {
           </div>
           
           <div className="font-mono text-xs text-[var(--text-tertiary)] uppercase border border-[#2D2833] py-2 px-4 rounded-sm bg-[#0A090E]">
-            Directory: /root/img/gallery
+            Directory: /public/gallery
           </div>
         </div>
 
