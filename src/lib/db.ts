@@ -12,6 +12,13 @@ if (!fs.existsSync(dbPath)) {
   fs.writeFileSync(dbPath, JSON.stringify([]), "utf-8");
 }
 
+let cache:
+  | {
+      mtimeMs: number;
+      leads: LeadRow[];
+    }
+  | undefined;
+
 export type LeadInput = {
   firstName: string;
   lastName: string;
@@ -44,8 +51,15 @@ export type LeadRow = {
 
 function readDb(): LeadRow[] {
   try {
+    const { mtimeMs } = fs.statSync(dbPath);
+    if (cache?.mtimeMs === mtimeMs) {
+      return cache.leads;
+    }
+
     const data = fs.readFileSync(dbPath, "utf-8");
-    return JSON.parse(data) as LeadRow[];
+    const leads = JSON.parse(data) as LeadRow[];
+    cache = { mtimeMs, leads };
+    return leads;
   } catch {
     return [];
   }
@@ -53,6 +67,10 @@ function readDb(): LeadRow[] {
 
 function writeDb(data: LeadRow[]) {
   fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), "utf-8");
+  try {
+    const { mtimeMs } = fs.statSync(dbPath);
+    cache = { mtimeMs, leads: data };
+  } catch {}
 }
 
 export function insertLead(input: LeadInput): LeadRow {
@@ -82,13 +100,7 @@ export function insertLead(input: LeadInput): LeadRow {
 
 export function listLeads(limit = 200): LeadRow[] {
   const leads = readDb();
-  // Sort desc by date just in case
-  return leads
-    .sort(
-      (a, b) =>
-        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-    )
-    .slice(0, limit);
+  return leads.slice(0, limit);
 }
 
 export function updateLeadStatus(id: number, status: string) {

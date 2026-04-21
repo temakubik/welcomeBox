@@ -18,10 +18,7 @@ export default async function AdminPage() {
   let errorMessage = "";
 
   try {
-    leads = listLeads().sort(
-      (a, b) =>
-        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
-    );
+    leads = listLeads();
   } catch {
     errorMessage = "Ошибка чтения базы данных";
   }
